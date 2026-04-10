@@ -19,6 +19,6 @@ app.get("/", (req, res) => {
   res.send("API Running 🚀");
 });
 
-// app.use("/api/v1/users", )
+// app.use("/api/v1/users", userRouter)
 
 export { app }
