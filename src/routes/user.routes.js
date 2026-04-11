@@ -7,6 +7,6 @@ const router = Router()
 
 router.route("/createUser").post(createUser)
 
-router.route("/getUser").get(getUser)
+// router.route("/getUser").get(getUser)
 
 export default router
