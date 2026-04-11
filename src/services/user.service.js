@@ -1,19 +1,22 @@
 import prisma from "../config/db.js";
+import { ApiError } from "../utils/ApiError.js";
 
 const createUser = async (data) =>{
-    return await prisma.user.create({
+    const user = await prisma.user.create({
         data,
         select:{
             id:true,
             name:true,
             email:true,
-            created_at:true,
+            createdAt:true,
         }
     });
+
+    return user;
 };
 
 const getUserByTenant = async (tenantId) => {
-    return await prisma.membership.findMany({
+    const userByTenant = await prisma.membership.findMany({
         where:{
             tenantId,
         },
@@ -27,18 +30,21 @@ const getUserByTenant = async (tenantId) => {
             }
         }
     });
+    return userByTenant;
 };
 
 const getUserByEmail = async (email) => {
-    return await prisma.user.findUnique({
+    const userByEmail = prisma.user.findUnique({
         where:{ email }
     });
+    return userByEmail;
 };
 
 const getUserById = async (id) => {
-    return await prisma.user.findUnique({
+    const userById = prisma.user.findUnique({
         where:{ id }
     });
+    return userById;
 };
 
 export {
