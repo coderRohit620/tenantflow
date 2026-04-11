@@ -1,6 +1,6 @@
-import { asyncHandler } from "../utils/acynHandler.js"
-import ApiError from "../utils/ApiError.js"
-import ApiResponse from "../utils/ApiResponse.js"
+import { asyncHandler } from "../utils/asyncHandler.js"
+import { ApiError } from "../utils/ApiError.js"
+import { ApiResponse } from "../utils/ApiResponse.js"
 import * as userService from "../services/user.service.js"
 
 const createUser = asyncHandler(async(req,res) =>{
@@ -15,7 +15,7 @@ const createUser = asyncHandler(async(req,res) =>{
         throw new ApiError(409,"User alredy exist with this email");
     }
 
-    const user = await userService.createUser({
+    const user = await userService.createServiceUser({
         name,email,password
     });
 
@@ -28,9 +28,9 @@ const createUser = asyncHandler(async(req,res) =>{
 })
 
 const getUser = asyncHandler(async(req,res) =>{
-    const users = await userService.getUserByTenant(req.tenantId);
+    const users = await userService.getUserById(req.params.id);
 
-    if(!users || users.length === 0){
+    if(!users){
         throw new ApiError(404," No User Found");
     }
 

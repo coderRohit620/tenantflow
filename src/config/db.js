@@ -1,23 +1,24 @@
-
+import { configDotenv } from 'dotenv';
 import { PrismaClient } from '@prisma/client';
-import { DB_NAME } from '../constant';
+import { PrismaPg } from '@prisma/adapter-pg';
+import { Pool } from "pg"
+configDotenv();
 
-const prisma = new PrismaClient();
+const pool = new Pool({
+  connectionString: process.env.NeonDB_URL,
+})
+
+const adapter = new PrismaPg(pool);
+const prisma = new PrismaClient({ adapter });
 
 const connectDB = async () => {
   try {
-    const connectionInstance = await prisma.$connect
-    (
-      `${process.env.NeonDB_URL}/${DB_NAME}`
-    );
-    console.log(
-      `\n PostgreSQL connected via Prisma !! DB HOST: ${connectionInstance.connection.host}` 
-    );
+    await prisma.$connect();
+    console.log(`\n PostgreSQL connected via Prisma !! `);
   } catch (error) {
     console.error("Prisma DB connection error:", error);
     process.exit(1);
   }
 };
 
-export { prisma };
-export default connectDB;
+export { prisma , connectDB };

@@ -1,1 +1,1 @@
-export const DB_NAME = "tenantflowDB"
+export const DB_NAME = "tenantflow"

@@ -14,11 +14,12 @@ app.use(express.static("public"))
 app.use(cookieParser())
 
 // router Import
+import userRouter from "./routes/user.routes.js"
 
-app.get("/", (req, res) => {
-  res.send("API Running 🚀");
-});
+// app.get("/", (req, res) => {
+//   res.send("API Running 🚀");
+// });
 
-// app.use("/api/v1/users", userRouter)
+app.use("/api/v1/users", userRouter)
 
 export { app }

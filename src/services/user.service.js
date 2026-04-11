@@ -1,7 +1,6 @@
-import prisma from "../config/db.js";
-import { ApiError } from "../utils/ApiError.js";
+import { prisma } from "../config/db.js";
 
-const createUser = async (data) =>{
+const createServiceUser = async (data) =>{
     const user = await prisma.user.create({
         data,
         select:{
@@ -34,21 +33,27 @@ const getUserByTenant = async (tenantId) => {
 };
 
 const getUserByEmail = async (email) => {
-    const userByEmail = prisma.user.findUnique({
-        where:{ email }
+    const userByEmail = await prisma.user.findUnique({
+        where:{ email },
     });
     return userByEmail;
 };
 
 const getUserById = async (id) => {
-    const userById = prisma.user.findUnique({
-        where:{ id }
+    const userById = await prisma.user.findUnique({
+        where:{ id },
+        select:{
+            id:true,
+            name:true,
+            email:true,
+            createdAt:true,
+        }
     });
     return userById;
 };
 
 export {
-    createUser,
+    createServiceUser,
     getUserByTenant,
     getUserByEmail,
     getUserById
