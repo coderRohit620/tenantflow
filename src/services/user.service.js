@@ -10,7 +10,6 @@ const createServiceUser = async (data) =>{
             createdAt:true,
         }
     });
-
     return user;
 };
 
